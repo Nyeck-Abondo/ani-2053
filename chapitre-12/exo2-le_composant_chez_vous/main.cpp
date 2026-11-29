@@ -54,7 +54,7 @@ int main() {
         }
     }
 
-    std::cout << "SAUVEGARDE " << saves << std::endl;
+    std::cout << "SAUVEGARDES " << saves << std::endl;
     std::cout << "ECHECS " << echecs << std::endl;
     std::cout << "EN_ATTENTE " << (change ? "OUI" : "NON") << std::endl;
     std::cout << "SECOURS_NOM " << (path == "-" ? "planche-sans-nom.nkref" : path) << ".auto" << std::endl;
