@@ -44,31 +44,28 @@ int main () {
         bool review = false;
         //verifications et formation de la reponse
         reponse[j] = op;
-        if (b == 0) {
+        bool isGlue = false;
+        bool isSplit = false;
+        for (int i = 0; i < b; i++) {
+            if (besoins[i] == "FENETRE" || besoins[i] == "SOURIS" ||
+            besoins[i] == "CLAVIER" || besoins[i] == "GPU") {
+                isGlue = true;
+            }
+            if (besoins[i] == "DISQUE" || besoins[i] == "HORLOGE" ||
+            besoins[i] == "RESEAU") {
+                isSplit = true;
+            }
+        }
+        
+        if (isGlue) {
+            reponse[j] += " GLUE";
+        }
+        else if (isSplit) {
+            reponse[j] += " DECOUPER";
+        }
+        else {
             reponse[j] += " FICHIER_PUR";
             purs++;
-        }
-         
-        for (int  i = 0; i < b; i++) {
-            bool isGlue = besoins[i] == "FENETRE" || besoins[i] == "SOURIS" || besoins[i] == "CLAVIER" || besoins[i] == "GPU";
-            bool isSplit = besoins[i] == "DISQUE" || besoins[i] == "HORLOGE" || besoins[i] == "RESEAU";
-            if (isGlue) {
-                reponse[j] += " GLUE"; 
-                break;
-            }
-            else {
-                if (i == b - 1 && !isGlue && !isSplit) {
-                    reponse[j] += " FICHIER_PUR";
-                    purs++;
-                }
-            }
-        }
-
-        for (int i = 0; i < b; i++) {
-            if (besoins[i] == "DISQUE" || besoins[i] == "HORLOGE" || besoins[i] == "RESEAU") {
-                reponse[j] += " DECOUPER";
-                break;
-            }
         }
         for (int i = 0; i < t; i++) {
             for (int p = 0; p < intouchable.size(); p++) {
@@ -80,7 +77,7 @@ int main () {
                 }
             }
             if (review)
-                break;
+            break;
         }
         if (!review) {
             reponse[j] += " INTACT";
