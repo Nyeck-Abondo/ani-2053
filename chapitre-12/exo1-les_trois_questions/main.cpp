@@ -100,7 +100,7 @@ int main () {
     std::cout << "PURS " << purs << std::endl;
     std::cout << "A_REVOIR " << revoir << std::endl;
     std::cout << "FILETS_A_POSER " << filets << std::endl;
-    std::cout  << "PRETS" << (ready == " " ? " AUCUN" : ready);
+    std::cout  << "PRETS" << (ready == "" ? " AUCUN" : ready);
 
     return 0;
 }
