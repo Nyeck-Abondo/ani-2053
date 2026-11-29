@@ -44,31 +44,39 @@ int main () {
         bool review = false;
         //verifications et formation de la reponse
         reponse[j] = op;
+        if (b == 0) {
+            reponse[j] += " FICHIER_PUR";
+            purs++;
+        }
+         
         for (int  i = 0; i < b; i++) {
-            if (besoins[i] == "FENETRE" || besoins[i] == "SOURIS" || besoins[i] == "CLAVIER" || besoins[i] == "GPU") {
+            bool isGlue = besoins[i] == "FENETRE" || besoins[i] == "SOURIS" || besoins[i] == "CLAVIER" || besoins[i] == "GPU";
+            bool isSplit = besoins[i] == "DISQUE" || besoins[i] == "HORLOGE" || besoins[i] == "RESEAU";
+            if (isGlue) {
                 reponse[j] += " GLUE"; 
                 break;
             }
-            else if (besoins[i] == "DISQUE" || besoins[i] == "HORLOGE" || besoins[i] == "RESEAU") {
-                reponse[j] += " DECOUPER";
-                break;
-            }
             else {
-                if (i == b - 1) {
+                if (i == b - 1 && !isGlue && !isSplit) {
                     reponse[j] += " FICHIER_PUR";
                     purs++;
                 }
             }
         }
-        for (int i = 0; i < intouchable.size(); i++) {
-            auto it  = std::find_if(parties.begin(), parties.end(), [&] (std::string& s) {
-                return intouchable[i] == s;
-            });
-            if (it != parties.end()) {
-                reponse[j] += " REVOIR " + *it;
-                ++revoir;
-                review = true;
+
+        for (int i = 0; i < b; i++) {
+            if (besoins[i] == "DISQUE" || besoins[i] == "HORLOGE" || besoins[i] == "RESEAU") {
+                reponse[j] += " DECOUPER";
                 break;
+            }
+        }
+        for (int i = 0; i < t; i++) {
+            for (int p = 0; p < intouchable.size(); p++) {
+                if (intouchable[p] ==  parties[i]) {
+                    review = true;
+                    revoir++;
+                    break;
+                }
             }
         }
         if (!review) {
