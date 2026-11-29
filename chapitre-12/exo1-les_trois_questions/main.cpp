@@ -73,11 +73,14 @@ int main () {
         for (int i = 0; i < t; i++) {
             for (int p = 0; p < intouchable.size(); p++) {
                 if (intouchable[p] ==  parties[i]) {
+                    reponse[j] += " REVOIR " + intouchable[p];
                     review = true;
                     revoir++;
                     break;
                 }
             }
+            if (review)
+                break;
         }
         if (!review) {
             reponse[j] += " INTACT";
