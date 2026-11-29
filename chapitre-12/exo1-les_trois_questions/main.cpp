@@ -7,7 +7,7 @@
 int main () {
     std::vector<std::string> besoins, parties, intouchable;
     std::vector<std::string> reponse;
-    std::string line, firstW, op;
+    std::string line, firstW, op, ready = "";
     int count, n, b, t, e;
     int revoir = 0, purs = 0, filets = 0, pret = 0;
 
@@ -32,7 +32,7 @@ int main () {
         for (int i = 0; i <  b; i++) {
             iss >> besoins[i];
         }
-        
+
         iss >> t;
         parties.resize(t);
         for (int i = 0; i < t; i++) {
@@ -65,7 +65,7 @@ int main () {
                 return intouchable[i] == s;
             });
             if (it != parties.end()) {
-                reponse[j] += " REVOIR " + intouchable[i];
+                reponse[j] += " REVOIR " + *it;
                 ++revoir;
                 review = true;
                 break;
@@ -84,9 +84,10 @@ int main () {
             reponse[j] += " FILET_EXISTANT";
             filetExist = true;
         }
-        
+
         if (filetExist && isIntact) {
             pret++;
+            ready += " " + op;
         }
         besoins.clear();
         parties.clear();
@@ -94,12 +95,12 @@ int main () {
     for (auto& l : reponse) {
         std::cout << l << std::endl;
     }
-    
+
     std::string resp = std::to_string(pret);
     std::cout << "PURS " << purs << std::endl;
     std::cout << "A_REVOIR " << revoir << std::endl;
     std::cout << "FILETS_A_POSER " << filets << std::endl;
-    std::cout  << "PRETS " << (pret > 0 ? resp : "AUCUN");
+    std::cout  << "PRETS" << (ready == " " ? " AUCUN" : ready);
 
     return 0;
 }
