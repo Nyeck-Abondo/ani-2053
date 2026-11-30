@@ -1,0 +1,4 @@
+livre AUCUN
+oubli SAVED_GARDE_SALETE
+presse STRICT
+minute DEPUIS_MODIF
