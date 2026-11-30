@@ -246,7 +246,9 @@ int main() {
                 Rapport(true);
             }
             else if (element == "SAVED_GARDE_TEMPS") {
-                auto Touch = [&] () { change = true; };
+                auto Touch = [&] () {
+                    change = true;
+                };
                 auto Tick = [&] (int d) ->bool {
                     if (d > 0)
                         E += d;
