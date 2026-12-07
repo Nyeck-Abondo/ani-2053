@@ -40,7 +40,6 @@ int main() {
                 vous = true;
             }
             chezVous++;
-            continue;
         }
         else if (l == "NON") {
             q = c1 + c2;
@@ -53,7 +52,6 @@ int main() {
                 dessous = true;
             }
             enDessous++;
-            continue;
         }
         else if (e == "ECHOUE") {
             q = c1 + c2 + c3;
@@ -61,13 +59,11 @@ int main() {
             std::string ot = name + " EN_DESSOUS 3 ";
             ot += std::to_string(q);
             output.push_back(ot);
-            std::cout << name << " EN_DESSOUS 3 " << q <<std::endl;
             if (!dessous && q > 60) {
                 defs.push_back("EN_DESSOUS");
                 dessous = true;
             }
             enDessous++;
-            continue;
         }
         else if (t == "REPRODUIT") {
             q = c1 + c2 + c3 + c4;
@@ -75,7 +71,7 @@ int main() {
             std::string ot = name + " EN_DESSOUS 4 ";
             ot += std::to_string(q);
             output.push_back(ot);
-            std::cout << name << " EN_DESSOUS 4 " << q <<std::endl;
+
             if (!dessous && q > 60) {
                 defs.push_back("EN_DESSOUS");
                 dessous = true;
@@ -89,10 +85,9 @@ int main() {
                 defs.push_back("CHEZ_VOUS");
                 vous = true;
             }
-            std::string ot = name + " CHEZ_VOUS 1 ";
+            std::string ot = name + " CHEZ_VOUS 4 ";
             ot += std::to_string(q);
             output.push_back(ot);
-            std::cout << name << " CHEZ_VOUS 4 " << q <<std::endl;
             chezVous++;
         }
     }
