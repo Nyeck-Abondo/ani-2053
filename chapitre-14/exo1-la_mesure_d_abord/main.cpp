@@ -80,6 +80,7 @@ int main() {
     auto last = std::unique(Folders.begin(), Folders.end());
     Folders.erase(last, Folders.end());
 
+    std::cout << "DOSSIERS " << Folders.size() << std::endl;
     if (Folders.size() == 0)
     std::cout << "LECTURE AUCUNE" << std::endl;
     else if (Folders.size() >= 2)
