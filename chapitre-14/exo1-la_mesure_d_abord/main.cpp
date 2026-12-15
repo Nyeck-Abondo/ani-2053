@@ -4,6 +4,7 @@
 #include <sstream>
 #include <cstdint>
 #include <algorithm>
+#include <cmath>
 
 #define EPSILON 0.00001f
 
@@ -59,9 +60,9 @@ int main() {
         k = static_cast<float>(g / r);
         float z = std::ceil(k);
         if ((z - k) <= 0.5f)
-        k = std::ceil(k);
+            k = std::ceil(k);
         else
-        k = std::floor(k);
+            k = std::floor(k);
         std::cout << "RAPPORT 1:" << k << std::endl; 
     }
     else {
