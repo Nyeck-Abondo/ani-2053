@@ -1,6 +1,6 @@
 commit : 93f8e5a5
 Minutes : 28:41.38
-Le fichier de projet : Il m'a appris que le jeu NkGemCrush était destiné à être joué sur 2 PC et mobile, totalisant 6 OS différents, et constructible avec une diversité de backends dans le cas de la version sur Linux.
+Le fichier de projet : Il m'a appris que le jeu NkGemCrush était destiné à être joué sur 2 plateformes: PC et mobile, totalisant 6 OS différents, et constructible avec une diversité de backends dans le cas de la version sur Linux.
 Le main : Il montre comment est ce que les parties sont gérées, comment le backend du jeux est choisi, ainsi que l'application des règles, son dans le jeu. Il conserve aussi les tests du jeu en mode console.
 Les en-têtes : Ils décrivent chacun ce que le jeu traite comme informations pour obtenir le rendu final. C'est entre autre: le dessin des objets de jeu et de l'HUD, la mise à jour de l'état des objets, l'implémentation des règles et des niveaux.
 Les tests : Ils rejouent des situations rencontrées en lançant le jeu et s'effectuent uniquement ddans la console sans avoir recour à une fenêtre
