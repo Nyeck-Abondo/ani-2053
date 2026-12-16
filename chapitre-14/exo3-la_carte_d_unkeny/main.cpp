@@ -6,90 +6,61 @@
 
 int main() {
     std::string line;
-    std::vector<std::string> membres;
-    std::vector<std::string> publiques;
-    std::vector<std::string> appelants;   // chemins, avant dédoublonnage
-    std::vector<std::string> applications;
-    int corps = 0;
-    bool moteur = false;
+    std::vector<std::string> folders;
+    std::vector<std::string> listFolder;
+    //compteurs
+    int r = 0, d = 0, fle = 0;
 
     while (std::getline(std::cin, line)) {
+        std::string f;
         std::istringstream iss(line);
-        std::string genre;
-        iss >> genre;
+        if (!(iss >> f))
+            continue;   // ligne vide : ce n'est pas un fichier
 
-        if (genre == "MEMBRE") {
-            std::string nom;
-            iss >> nom;
-            if (std::find(membres.begin(), membres.end(), nom) == membres.end())
-                membres.push_back(nom);
+        // decoupage au premier slash
+        auto first = f.find('/');
+        if (first != std::string::npos) {
+            f = f.substr(0, first);
+            listFolder.push_back(f);
         }
-        else if (genre == "METHODE") {
-            std::string nom, acces;
-            iss >> nom >> acces;
-            if (acces == "PUBLIQUE" &&
-                std::find(publiques.begin(), publiques.end(), nom) == publiques.end())
-                publiques.push_back(nom);
-        }
-        else if (genre == "CORPS") {
-            std::string nom;
-            int lignes = 0;
-            iss >> nom >> lignes;
-            corps += lignes;
-        }
-        else if (genre == "APPEL") {
-            std::string chemin;
-            iss >> chemin;
-            appelants.push_back(chemin);
+        else {
+            r++;
         }
     }
 
-    // appelants différents
-    std::sort(appelants.begin(), appelants.end());
-    auto it = std::unique(appelants.begin(), appelants.end());
-    appelants.erase(it, appelants.end());
+    std::sort(listFolder.begin(), listFolder.end());
+    folders = listFolder;
+    auto it = std::unique(folders.begin(), folders.end());
+    folders.erase(it, folders.end());
 
-    // rangement par préfixe de chemin
-    for (auto& chemin : appelants) {
-        auto first = chemin.find('/');
-        std::string dossier = chemin.substr(0, first);
+    d = folders.size();
+    fle = r + listFolder.size();
 
-        if (dossier == "Engine" || dossier == "Kernel") {
-            moteur = true;
+    // effectif de chaque dossier, par ordre ascii
+    std::vector<int> counts;
+    for (auto& f : folders)
+        counts.push_back(std::count(listFolder.begin(), listFolder.end(), f));
+
+    for (int i = 0; i < d; i++)
+        std::cout << folders[i] << " " << counts[i] << std::endl;
+
+    // debordement
+    std::string deborde = "AUCUN";
+    if (d >= 2) {
+        int imax = std::max_element(counts.begin(), counts.end()) - counts.begin();
+        bool ok = counts[imax] >= 6;
+        for (int i = 0; i < d && ok; i++) {
+            if (i != imax && counts[imax] < 3 * counts[i])
+                ok = false;
         }
-        else if (dossier == "Applications") {
-            std::string reste = chemin.substr(first + 1);
-            std::string app = reste.substr(0, reste.find('/'));
-            if (std::find(applications.begin(), applications.end(), app) == applications.end())
-                applications.push_back(app);
-        }
+        if (ok)
+            deborde = folders[imax];
     }
 
-    std::cout << "POSSEDE " << membres.size();
-    for (auto& m : membres)
-        std::cout << " " << m;
-    std::cout << std::endl;
-
-    std::cout << "APPELE_PAR ";
-    if (appelants.empty())
-        std::cout << "PERSONNE";
-    else if (moteur)
-        std::cout << "MOTEUR";
-    else if (applications.size() == 1)
-        std::cout << "UNE_APPLICATION " << applications[0];
-    else
-        std::cout << "APPLICATIONS " << applications.size();
-    std::cout << std::endl;
-
-    std::cout << "APPELANTS " << appelants.size() << std::endl;
-
-    std::cout << "PROMET " << publiques.size();
-    for (auto& p : publiques)
-        std::cout << " " << p;
-    std::cout << std::endl;
-
-    std::cout << "CORPS_EVITES " << corps << std::endl;
-    std::cout << "VERDICT " << (membres.size() <= 3 ? "SIMPLE" : "RICHE") << std::endl;
+    std::cout << "RACINE " << r << std::endl;
+    std::cout << "DOSSIERS " << d << std::endl;
+    std::cout << "FICHIERS " << fle << std::endl;
+    std::cout << "DEBORDE " << deborde << std::endl;
 
     return 0;
 }
