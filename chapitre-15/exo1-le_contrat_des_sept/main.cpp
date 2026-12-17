@@ -75,24 +75,29 @@ int main() {
     //a documenter
     std::unordered_set<std::string> viewed;
     docs.erase(
-        std::remove_if(docs.begin(), docs.end(),[&] (const std::string& s) {
-            return !viewed.insert(s).second;
-        }),
-        docs.end()
-    );
-    
+    std::remove_if(docs.begin(), docs.end(),[&] (const std::string& s) {
+        return !viewed.insert(s).second;
+    }),
+    docs.end()
+);
+
     for (auto& reps : response) {
         std::cout << reps << std::endl;
     }
-    
+
     std::cout << "PORTEES " << p << std::endl;
     std::cout << "DEFINITIVES " << d << std::endl;
     std::cout << "REVISABLES " << r << std::endl;
     std::cout << "MUETTES " << m << std::endl;
     std::cout << "A_DOCUMENTER";
-    for (auto& q : docs) {
-        std::cout << " " << q;
+    if (docs.empty()) {
+        std::cout << " AUCUN" << std::endl;
     }
-    std::cout << std::endl;
+    else {
+        for (auto& q : docs) {
+            std::cout << " " << q;
+        }
+        std::cout << std::endl;
+    }
     return 0;
 }
