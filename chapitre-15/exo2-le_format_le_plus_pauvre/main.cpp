@@ -10,7 +10,7 @@ int main() {
     std::string line;
     std::string file, operation;
     uint64_t taille, n;
-    int b = 0, t = 0, s = 0;
+    uint64_t b = 0, t = 0, s = 0;
     bool isSource = false;
     std::vector<std::string> response, garde, lost;
 
