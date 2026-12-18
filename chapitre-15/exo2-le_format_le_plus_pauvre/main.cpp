@@ -36,8 +36,8 @@ int main() {
         else if (operation == "EXPORT") {
             iss >> file >> n;
             std::string msg = file + " TAILLE ";
-            uint64_t t = 84 + 50 * n;
-            msg += std::to_string(t);
+            uint64_t g = 84 + 50 * n;
+            msg += std::to_string(g);
             response.push_back(msg);
         }
         else if (operation == "SOURCE") {
