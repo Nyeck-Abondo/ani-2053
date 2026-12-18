@@ -70,15 +70,26 @@ int main() {
         std::cout << r << std::endl;
     }
     std::cout << "GARDE";
-    for (auto& g : garde) {
-        std::cout << " " << g;
+    if (garde.empty()) {
+        std::cout << " AUCUNE" << std::endl;
     }
-    std::cout << std::endl;
+    else {
+        for (auto& g : garde) {
+            std::cout << " " << g;
+        }
+        std::cout << std::endl;
+    }
+
     std::cout << "PERDU";
-    for (auto& l : lost) {
-        std::cout << " " << l;
+    if (lost.empty()) {
+        std::cout << " AUCUNE"<< std::endl;
     }
-    std::cout << std::endl;
+    else {
+        for (auto& l : lost) {
+            std::cout << " " << l;
+        }
+        std::cout << std::endl;
+    }
 
     std::cout << "BINAIRES " << b << std::endl;
     std::cout << "TEXTES " << t << std::endl;
