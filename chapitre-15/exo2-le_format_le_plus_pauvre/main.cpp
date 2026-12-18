@@ -4,6 +4,7 @@
 #include <string>
 #include <cstdint>
 #include <unordered_set>
+#include <algorithm>
 
 int main() {
     std::string line;
