@@ -11,6 +11,7 @@ int main() {
     std::string file, operation;
     uint64_t taille, n;
     int b = 0, t = 0, s = 0;
+    bool isSource = false;
     std::vector<std::string> response, garde, lost;
 
     while (std::getline(std::cin, line)) {
@@ -40,6 +41,7 @@ int main() {
             response.push_back(msg);
         }
         else if (operation == "SOURCE") {
+            isSource = true;
             std::string p;
             while (iss >> p) {
                 if (p == "POSITION" || p == "NORMALE") {
@@ -69,26 +71,28 @@ int main() {
     for (auto& r: response) {
         std::cout << r << std::endl;
     }
-    std::cout << "GARDE";
-    if (garde.empty()) {
-        std::cout << " AUCUNE" << std::endl;
-    }
-    else {
-        for (auto& g : garde) {
-            std::cout << " " << g;
+    if (isSource) {
+        std::cout << "GARDE";
+        if (garde.empty()) {
+            std::cout << " AUCUNE" << std::endl;
         }
-        std::cout << std::endl;
-    }
+        else {
+            for (auto& g : garde) {
+                std::cout << " " << g;
+            }
+            std::cout << std::endl;
+        }
 
-    std::cout << "PERDU";
-    if (lost.empty()) {
-        std::cout << " AUCUNE"<< std::endl;
-    }
-    else {
-        for (auto& l : lost) {
-            std::cout << " " << l;
+        std::cout << "PERDU";
+        if (lost.empty()) {
+            std::cout << " AUCUNE"<< std::endl;
         }
-        std::cout << std::endl;
+        else {
+            for (auto& l : lost) {
+                std::cout << " " << l;
+            }
+            std::cout << std::endl;
+        }   
     }
 
     std::cout << "BINAIRES " << b << std::endl;
