@@ -65,9 +65,10 @@ int main() {
     std::cout << "TRIANGLES " << k << std::endl;
     std::cout << "UV_UTILISEES " << (uvUsed ? "OUI" : "NON") << std::endl;
     std::cout << "OBJETS " << names.size();
-    
-    for (auto& n : names) {
-        std::cout << " " << n;
+    if (!names.empty()) {
+        for (auto& n : names) {
+            std::cout << " " << n;
+        }
     }
     std::cout << std::endl;
 
