@@ -35,7 +35,6 @@ int main() {
             }
             else {
                 msg += " RETENU INSTANTANE";
-                y += ins;
                 p++;
             }
             response.push_back(msg);
