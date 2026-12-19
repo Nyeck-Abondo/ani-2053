@@ -31,7 +31,6 @@ int main() {
             msg += " INVERSE " + std::to_string(inv) + " INSTANTANE " + std::to_string(ins);
             if (inv < ins) {
                 msg += " RETENU INVERSE";
-                x += inv;
             }
             else {
                 msg += " RETENU INSTANTANE";
