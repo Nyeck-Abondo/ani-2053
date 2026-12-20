@@ -43,14 +43,14 @@ int main() {
         }
         else if (op ==  "ANNULER") {
             if (passe.empty()) {
-                out << "ANNULE RIEN" << "\n";
+                out << "ANNULER RIEN" << "\n";
             }
             else {
                 future.push_back(courant);
                 courant = passe.back();
                 passe.pop_back();
                 geste = 0;
-                out << "ANNULE " << courant << "\n";
+                out << "ANNULER " << courant << "\n";
             }
         }
         else if (op == "REFAIRE") {
