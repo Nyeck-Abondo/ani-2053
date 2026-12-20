@@ -26,7 +26,7 @@ int main() {
             else {
                 passe.push_back(courant);
                 if(passe.size() > profondeur) {
-                    passe.erase(passe.end());
+                    passe.erase(passe.begin());
                     o++;
                 }
                 geste = g;
