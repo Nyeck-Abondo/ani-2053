@@ -10,7 +10,7 @@ int main() {
     std::vector<std::string> signes = {"’", "‘", "“", "”", "«", "»", "…", "–", "—"};
     std::string separateurs = " \t\r'\"";
     std::string line;
-    int x = 0, p = 0, j = 0;
+    int n = 0, x = 0, p = 0, j = 0;
     bool propre = true;
 
     auto contient = [] (const std::vector<std::string>& liste, const std::string& mot) {
