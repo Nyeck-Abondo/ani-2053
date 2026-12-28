@@ -1,9 +1,84 @@
 commit : 0b995b812
 La commande des inclusions : git grep -n "NkGraphDocument.h"
+Applications/NKEditMeshHarness/src/main.cpp:42:#include "NKGraph/NkGraphDocument.h"
+Applications/NkMatGraphCheck/src/main.cpp:206:#include "NKGraph/NkGraphDocument.h"
+Kernel/Runtime/NKGraph/ROADMAP.md:61:| P2 — Évaluation (tri topologique, sous-graphes, plan aplati) | ✅ | tri topologique + **refus d
+du cycle à la connexion** (avec sa raison) ; **sous-graphes** et **plan aplati** dans `NkGraphDocument.h/.inl`. Un sous-graphe est un
+:...skipping...
+Applications/NKEditMeshHarness/src/main.cpp:42:#include "NKGraph/NkGraphDocument.h"
+Applications/NkMatGraphCheck/src/main.cpp:206:#include "NKGraph/NkGraphDocument.h"
+Kernel/Runtime/NKGraph/ROADMAP.md:61:| P2 — Évaluation (tri topologique, sous-graphes, plan aplati) | ✅ | tri topologique + **refus d
+e brique **nommée**, définie une fois et **instanciée** N fois (groupes de nœuds de Blender, graphes repliés d'Unreal) — corriger le
+:...skipping...
+Applications/NKEditMeshHarness/src/main.cpp:42:#include "NKGraph/NkGraphDocument.h"
+Applications/NkMatGraphCheck/src/main.cpp:206:#include "NKGraph/NkGraphDocument.h"
+Kernel/Runtime/NKGraph/ROADMAP.md:61:| P2 — Évaluation (tri topologique, sous-graphes, plan aplati) | ✅ | tri topologique + **refus d
+u cycle à la connexion** (avec sa raison) ; **sous-graphes** et **plan aplati** dans `NkGraphDocument.h/.inl`. Un sous-graphe est une
+ brique **nommée**, définie une fois et **instanciée** N fois (groupes de nœuds de Blender, graphes repliés d'Unreal) — corriger le g
+roupe corrige les N instances. Après aplatissement, les nœuds d'instance et de frontière **ont disparu** et chaque entrée pointe sur
+l'étape réelle, même à trois groupes de distance. Récursion directe **et indirecte** refusée en la nommant. |
+Kernel/Runtime/NKGraph/SPECIFICATION_VISUELLE.md:2783:| la portée | `mTypeNames` est un membre d'instance **non statique** ; le docum
+:...skipping...
+Applications/NKEditMeshHarness/src/main.cpp:42:#include "NKGraph/NkGraphDocument.h"
+Applications/NKEditMeshHarness/src/main.cpp:42:#include "NKGraph/NkGraphDocument.h"
+Applications/NkMatGraphCheck/src/main.cpp:206:#include "NKGraph/NkGraphDocument.h"
+Applications/NKEditMeshHarness/src/main.cpp:42:#include "NKGraph/NkGraphDocument.h"
+Applications/NKEditMeshHarness/src/main.cpp:42:#include "NKGraph/NkGraphDocument.h"
+Applications/NKEditMeshHarness/src/main.cpp:42:#include "NKGraph/NkGraphDocument.h"
+Applications/NkMatGraphCheck/src/main.cpp:206:#include "NKGraph/NkGraphDocument.h"
+Kernel/Runtime/NKGraph/ROADMAP.md:61:| P2 — Évaluation (tri topologique, sous-graphes, plan aplati) | ✅ | tri topologique + **refus d
+u cycle à la connexion** (avec sa raison) ; **sous-graphes** et **plan aplati** dans `NkGraphDocument.h/.inl`. Un sous-graphe est une
+ brique **nommée**, définie une fois et **instanciée** N fois (groupes de nœuds de Blender, graphes repliés d'Unreal) — corriger le g
+roupe corrige les N instances. Après aplatissement, les nœuds d'instance et de frontière **ont disparu** et chaque entrée pointe sur
+l'étape réelle, même à trois groupes de distance. Récursion directe **et indirecte** refusée en la nommant. |
+
 Hors du dossier :
+1- Applications/NKEditMeshHarness/src/main.cpp : code
+2- Applications/NkMatGraphCheck/src/main.cpp : code 
+
 Dont du code :
-Ceux qui l'emploient :
+1- Applications/NKEditMeshHarness/src/main.cpp : C'est un fichier contenant du code et appartenant au banc d'essai. Il effectue un appel a BuildPlan à la ligne 2159 et utilise NkEvalPlan à la ligne 2397, il prend le type NkEvalPlan et la méthode BuildPlan
+2- Applications/NkMatGraphCheck/src/main.cpp : C'est un ficher se présentant comme un banc Console. Il effectue un appel a BuildPlan à la ligne 6409 et utilise NkEvalPlan à la ligne 6759, il prend le type NkEvalPlan et la méthode BuildPlan
+
+Ceux qui l'emploient : 2
+1- Applications/NKEditMeshHarness/src/main.cpp : Banc prend BuildPlan et NkEvalPlan
+2- Applications/NkMatGraphCheck/src/main.cpp : Banc prend BuildPlan et NkEvalPlan
+
+
 La commande de la definition :
+git grep -n -w "BuildPlan"
+
 La definition :
-Appels hors des bancs :
-Mon verdict :
+Applications/NKEditMeshHarness/src/main.cpp:2159:               
+Applications/NKEditMeshHarness/src/main.cpp:2210:               
+Applications/NKEditMeshHarness/src/main.cpp:2241:               
+Applications/NKEditMeshHarness/src/main.cpp:2253:               
+Applications/NKEditMeshHarness/src/main.cpp:2263:               
+Applications/NKEditMeshHarness/src/main.cpp:2285:               
+Applications/NKEditMeshHarness/src/main.cpp:2333:               
+Applications/NKEditMeshHarness/src/main.cpp:2334:               
+Applications/NKEditMeshHarness/src/main.cpp:2398:               
+Applications/NkMatGraphCheck/src/main.cpp:6409:
+Applications/NkMatGraphCheck/src/main.cpp:6435:
+Applications/NkMatGraphCheck/src/main.cpp:6458:
+Applications/NkMatGraphCheck/src/main.cpp:6758:
+Applications/NkMatGraphCheck/src/main.cpp:6760:
+
+Appels hors des bancs : 12 appels
+
+Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.h:26:
+Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.h:122:
+Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.inl:380:
+Kernel/Runtime/NKGraph/src/NKGraph/NkGraphGroup.inl:103:
+Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp:114:
+Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp:115:
+Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp:143:
+Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp:144:
+orDetail.CStr());
+Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp:160:
+Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp:161:
+Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp:176:
+Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp:177:
+
+
+Mon verdict : SANS_CONSOMMATEUR car en dehors des banc d'essais, les seuls consommateurs sont des fichiers de tests. qui n'interviennent pas dans la création des applications basées sur NkGraph.
