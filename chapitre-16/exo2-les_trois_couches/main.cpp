@@ -79,16 +79,16 @@ int main() {
             reponse.push_back(msg);
         }
     }
-    
+
     //trie des wlwent a revoir
     std::set<std::string> view;
     toReview.erase(
-        std::remove_if(toReview.begin(), toReview.end(), [&] (std::string& s) {
-            return !view.insert(s).second;
-        }),
-        toReview.end()
-    );
-    
+    std::remove_if(toReview.begin(), toReview.end(), [&] (std::string& s) {
+        return !view.insert(s).second;
+    }),
+    toReview.end()
+);
+
     for (auto& r : reponse) {
         std::cout << r << std::endl;
     }
@@ -99,10 +99,16 @@ int main() {
     std::cout << "GARDE_FOU " << g << std::endl;
     std::cout << "INCONNUS " << h << std::endl;
     std::cout << "A_REVOIR";
-    
-    for (auto& r : toReview) {
-        std::cout << " " << r;
+
+    if (toReview.empty()) {
+        std::cout << " AUCUN";
     }
+    else {
+        for (auto& r : toReview) {
+            std::cout << " " << r;
+        }
+    }
+
     std::cout << std::endl;
     return 0;
 }

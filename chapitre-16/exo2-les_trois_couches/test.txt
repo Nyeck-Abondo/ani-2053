@@ -2,9 +2,3 @@ COMPOSANT Graphe 1
 COMPOSANT Canevas 2
 COMPOSANT Materiaux 3
 COMPOSANT Audio 3
-UTILISE Canevas Graphe
-UTILISE Materiaux Canevas
-UTILISE Graphe Materiaux
-TESTE Canevas texture
-TESTE Audio son
-UTILISE Audio Mixeur
