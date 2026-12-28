@@ -72,7 +72,7 @@ int main() {
             reponse.push_back(msg);
         }
         else if (p.nom == "TESTE") {
-            msg = "TESTE " + a + " " + b;
+            msg = "TESTE " + p.a + " " + p.b;
             auto it = std::find_if(allC.begin(), allC.end(), [&] (Component& c) {
                 return c.nom == p.a;
             });
