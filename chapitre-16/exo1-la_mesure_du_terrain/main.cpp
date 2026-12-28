@@ -86,18 +86,24 @@ int main() {
     for (auto& h : allH) {
         total += h.lines;
     }
-    int max = 0;
+    int max;
     std::string compar;
     if (notIncluded.empty()) {
         part = 0;
+        compar = "AUCUN";
     } else {
+        max = notIncluded[0].avec;
+        compar = notIncluded[0].nom;
         for (auto& inh: notIncluded) {
             std::cout << "LIEU " << inh.lieu << " " << inh.avec << std::endl;
             entre += inh.lines;
-            if (max <= inh.avec) {
+            if (max < inh.avec) {
                 max = inh.lines;
                 compar = inh.nom;
                 part = (total > 0) ? std::floor(100 * inh.avec / total) : 0;
+            }
+            else if (max == inh.avec) {
+                continue;
             }
         }
     }
