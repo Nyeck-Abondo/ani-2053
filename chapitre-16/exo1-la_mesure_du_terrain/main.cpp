@@ -45,19 +45,21 @@ int main() {
         }
     }
     std::vector<Header> notIncluded;
-    for (int j = 0; j < allH.size(); j++) {
-        for (int k = 0; k < allH.size(); k++) {
-            auto it = std::find_if(allH[k].inc.begin(), allH[k].inc.end(), [&] (std::string& s) {
-                return allH[j].nom == s;
-            });
-            if (it != allH[k].inc.end()) {
-                allH[j].included = true;
-                break;
+    if (m > 0) {
+        for (int j = 0; j < allH.size(); j++) {
+            for (int k = 0; k < allH.size(); k++) {
+                auto it = std::find_if(allH[k].inc.begin(), allH[k].inc.end(), [&] (std::string& s) {
+                    return allH[j].nom == s;
+                });
+                if (it != allH[k].inc.end()) {
+                    allH[j].included = true;
+                    break;
+                }
             }
-        }
-        if (!allH[j].included) {
-            allH[j].avec = allH[j].lines;
-            notIncluded.push_back(allH[j]);   
+            if (!allH[j].included) {
+                allH[j].avec = allH[j].lines;
+                notIncluded.push_back(allH[j]);   
+            }
         }
     }
 
