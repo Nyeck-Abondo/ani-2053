@@ -1,4 +1,4 @@
-COMPOSANT Graphe 1
-COMPOSANT Canevas 2
-COMPOSANT Materiaux 3
+UTILISE Noyau Audio
+TESTE Noyau son
+COMPOSANT Noyau 1
 COMPOSANT Audio 3

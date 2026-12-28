@@ -9,14 +9,18 @@ struct Component {
     std::string nom;
     int couche;
 };
+struct Cmd {
+    std::string nom, a, b;
+};
 
 int main() {
     std::string line, com, a, b;
     std::string msg;
-    int x = 0, y = 0, z = 0, g = 0, h = 0, m = 0; 
+    int x = 0, y = 0, z = 0, g = 0, h = 0, m = 0;
     std::vector<Component> allC;
     std::vector<std::string> reponse;
     std::vector<std::string> toReview;
+    std::vector<Cmd> comd;
 
     while (std::getline(std::cin, line)) {
         std::istringstream is(line);
@@ -35,14 +39,23 @@ int main() {
             }
             allC.push_back(c);
         }
-        else if (com == "UTILISE") {
-            is >> a >> b;
-            msg = "UTILISE " + a + " " + b;
+        else if (com == "UTILISE" || com == "TESTE") {
+            Cmd c;
+            c.nom = com;
+            is >> c.a >> c.b;
+            comd.push_back(c);
+
+        }
+    }
+
+    for (auto p : comd) {
+        if (p.nom == "UTILISE") {
+            msg = "UTILISE " + p.a + " " + p.b;
             auto it = std::find_if(allC.begin(), allC.end(), [&] (Component& c) {
-                return c.nom == a;
+                return c.nom == p.a;
             });
             auto op = std::find_if(allC.begin(), allC.end(), [&] (Component& c) {
-                return c.nom == b;
+                return c.nom == p.b;
             });
             if (it == allC.end() || op == allC.end()) {
                 msg += " INCONNU";
@@ -58,11 +71,10 @@ int main() {
             }
             reponse.push_back(msg);
         }
-        else if (com == "TESTE") {
-            is >> a >> b;
+        else if (p.nom == "TESTE") {
             msg = "TESTE " + a + " " + b;
             auto it = std::find_if(allC.begin(), allC.end(), [&] (Component& c) {
-                return c.nom == a;
+                return c.nom == p.a;
             });
             if (it == allC.end()) {
                 msg += " INCONNU";
@@ -83,11 +95,11 @@ int main() {
     //trie des wlwent a revoir
     std::set<std::string> view;
     toReview.erase(
-    std::remove_if(toReview.begin(), toReview.end(), [&] (std::string& s) {
-        return !view.insert(s).second;
-    }),
-    toReview.end()
-);
+        std::remove_if(toReview.begin(), toReview.end(), [&] (std::string& s) {
+            return !view.insert(s).second;
+        }),
+        toReview.end()
+    );
 
     for (auto& r : reponse) {
         std::cout << r << std::endl;
