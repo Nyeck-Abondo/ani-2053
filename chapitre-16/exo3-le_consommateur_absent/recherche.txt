@@ -1,0 +1,9 @@
+commit : 0b995b812
+La commande des inclusions : git grep -n "NkGraphDocument.h"
+Hors du dossier :
+Dont du code :
+Ceux qui l'emploient :
+La commande de la definition :
+La definition :
+Appels hors des bancs :
+Mon verdict :
