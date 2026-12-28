@@ -49,7 +49,7 @@ int main() {
                 h++;
             }
             else if (it->couche < op->couche) {
-                msg += " MONTE";
+                msg += " MONTEE";
                 m++;
                 toReview.push_back(it->nom);
             }
