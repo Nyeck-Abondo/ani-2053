@@ -104,8 +104,8 @@ int main() {
 
     cache = total - entre;
     std::cout << "TOTAL " << total << std::endl;
-    std::cout << "ENTRE " << entre << std::endl;
-    std::cout << "CACHEE " << cache << std::endl;
+    std::cout << "ENTREES " << entre << std::endl;
+    std::cout << "CACHEES " << cache << std::endl;
     std::cout << "COMMENCER_PAR " << compar << std::endl;
     std::cout << "PART " << part << std::endl;
 
