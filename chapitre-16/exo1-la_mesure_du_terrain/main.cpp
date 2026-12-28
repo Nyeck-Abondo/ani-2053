@@ -102,9 +102,6 @@ int main() {
                 compar = inh.nom;
                 part = (total > 0) ? std::floor(100 * inh.avec / total) : 0;
             }
-            else if (max == inh.avec) {
-                continue;
-            }
         }
     }
 
