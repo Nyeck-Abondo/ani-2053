@@ -1,0 +1,14 @@
+SIGNALER
+NOEUD Debut
+NOEUD Ajout
+NOEUD Afficher
+SORTIE Debut valeur reel
+ENTREE Ajout a reel
+ENTREE Ajout b reel
+SORTIE Ajout somme reel
+ENTREE Afficher texte chaine
+LIER Debut valeur Ajout a
+LIER Ajout somme Afficher texte
+LIER Afficher texte Ajout b
+LIER Ajout somme Ajout b
+LIER Debut valeur Ajout a
