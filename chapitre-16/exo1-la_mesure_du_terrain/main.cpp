@@ -45,23 +45,23 @@ int main() {
         }
     }
     std::vector<Header> notIncluded;
-    if (m > 0) {
-        for (int j = 0; j < allH.size(); j++) {
-            for (int k = 0; k < allH.size(); k++) {
-                auto it = std::find_if(allH[k].inc.begin(), allH[k].inc.end(), [&] (std::string& s) {
-                    return allH[j].nom == s;
-                });
-                if (it != allH[k].inc.end()) {
-                    allH[j].included = true;
-                    break;
-                }
-            }
-            if (!allH[j].included) {
-                allH[j].avec = allH[j].lines;
-                notIncluded.push_back(allH[j]);   
+
+    for (int j = 0; j < allH.size(); j++) {
+        for (int k = 0; k < allH.size(); k++) {
+            auto it = std::find_if(allH[k].inc.begin(), allH[k].inc.end(), [&] (std::string& s) {
+                return allH[j].nom == s;
+            });
+            if (it != allH[k].inc.end()) {
+                allH[j].included = true;
+                break;
             }
         }
+        if (!allH[j].included) {
+            allH[j].avec = allH[j].lines;
+            notIncluded.push_back(allH[j]);   
+        }
     }
+
 
     //calcul du avec
     std::set<std::string> vu;
@@ -88,23 +88,37 @@ int main() {
     for (auto& h : allH) {
         total += h.lines;
     }
+
+    std::vector<std::pair<std::string, int>> lieux;
+    for (auto& h : allH) {
+        auto it = std::find_if(lieux.begin(), lieux.end(), [&] (std::pair<std::string, int>& l) {
+            return l.first == h.lieu;
+        });
+        if (it != lieux.end()) {
+            it->second += h.lines;
+        } else {
+            lieux.push_back({h.lieu, h.lines});
+        }
+    }
+    for (auto& l : lieux) {
+        std::cout << "LIEU " << l.first << " " << l.second << std::endl;
+    }
+
     int max;
     std::string compar;
     if (notIncluded.empty()) {
-        part = 0;
         compar = "AUCUN";
     } else {
         max = notIncluded[0].avec;
         compar = notIncluded[0].nom;
         for (auto& inh: notIncluded) {
-            std::cout << "LIEU " << inh.lieu << " " << inh.avec << std::endl;
             entre += inh.lines;
             if (max < inh.avec) {
-                max = inh.lines;
+                max = inh.avec;
                 compar = inh.nom;
-                part = (total > 0) ? std::floor(100 * inh.avec / total) : 0;
             }
         }
+        part = (total > 0) ? 100LL * max / total : 0;
     }
 
     cache = total - entre;
