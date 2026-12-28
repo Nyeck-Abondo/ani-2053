@@ -4,6 +4,7 @@
 #include <string>
 #include <algorithm>
 #include <set>
+#include <cmath>
 
 struct Header {
     std::string nom, lieu;
